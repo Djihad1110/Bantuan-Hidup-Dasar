@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOBATRESUS - Belajar Resusitasi Jantung-Paru</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo-container">
+                <img src="icon +.png" alt="Sobatresus Logo" class="logo-icon">
+                <div class="logo-text">SOBATRESUS</div>
+            </div>
+            <div class="partners-container">
+                <img src="unej-removebg-preview.png" alt="Universitas Jember" class="partner-logo">
+                <img src="agro-removebg-preview.png" alt="Partner Logo" class="partner-logo">
+                <img src="fkep-removebg-preview.png" alt="Fakultas Keperawatan" class="partner-logo">
+            </div>
+        </nav>
+    </header>
+
+    <!-- Halaman Utama / Landing Page -->
+    <main id="main-page" class="hero-section container">
+        <div class="hero-visual">
+            <div class="visual-stack">
+                <img src="lingkaran setan.png" alt="Background Circle" class="visual-bg">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="visual-mascot">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">CARA MUDAH DAN MENYENANGKAN</span>
+                <span class="title-line">BELAJAR RESUSITASI JANTUNG-PARU</span>
+            </h1>
+            <div class="cta-group">
+                <button class="btn btn-primary" id="mulai-belajar-btn">Mulai Belajar</button>
+                <button class="btn btn-primary" id="lanjutkan-belajar-btn">Lanjutkan Belajar</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Step 1: Welcome Message -->
+    <section id="step-welcome" class="step-section">
+        <div class="content-container">
+            <div class="mascot-container">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="mascot-large">
+            </div>
+            <div class="speech-bubble">
+                <div class="speech-border"></div>
+                <p>Hai sobat resus! sebelum belajar, kita nonton video ini dulu yuk! :D</p>
+            </div>
+            <button class="btn btn-next" onclick="goToStep('motivation')">NEXT ››</button>
+        </div>
+    </section>
+
+    <!-- Step 2: Motivation Message -->
+    <section id="step-motivation" class="step-section">
+        <div class="content-container">
+            <div class="mascot-container">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="mascot-large">
+            </div>
+            <div class="speech-bubble">
+                <div class="speech-border"></div>
+                <p>Letss gooo!.......</p>
+            </div>
+            <button class="btn btn-next" onclick="goToStep('video')">NEXT ››</button>
+        </div>
+    </section>
+
+    <!-- Step 3: Video Opening -->
+    <section id="step-video" class="step-section">
+        <div class="content-container">
+            <div class="video-container">
+                <video id="openingVideo" controls>
+                    <source src="Video opening.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung video HTML5.
+                </video>
+            </div>
+            <button class="btn btn-next" id="videoNextBtn" onclick="goToStep('complete')" style="display: none;">NEXT
+                ››</button>
+        </div>
+    </section>
+
+    <!-- Step 4: Complete -->
+    <section id="step-complete" class="step-section">
+        <div class="content-container">
+            <div class="mascot-container">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="mascot-large">
+            </div>
+            <div class="speech-bubble">
+                <div class="speech-border"></div>
+                <p>Siap untuk melanjutkan pembelajaran? 🚀</p>
+            </div>
+            <button class="btn btn-next" id="mulai-materi-btn">MULAI MATERI</button>
+        </div>
+    </section>
+
+    <!-- Halaman Chapter / Learning Module -->
+    <section id="chapter-page" class="chapter-section">
+        <!-- Header untuk Chapter -->
+        <div class="chapter-header">
+            <div class="chapter-logo">
+                <img src="Icon_1_-removebg-preview.png" alt="Logo" class="chapter-logo-icon">
+                <div class="chapter-title-wrapper">
+                    <h2>BANTUAN HIDUP DASAR</h2>
+                    <p>Resusitasi Jantung-Paru</p>
+                </div>
+            </div>
+            <div class="timer-display" id="timer">00:00</div>
+        </div>
+
+        <!-- Container Utama -->
+        <div class="chapter-container">
+            <!-- Sidebar -->
+            <aside class="chapter-sidebar">
+                <button class="sidebar-btn active" data-chapter="1">
+                    <span>Chapter 1</span>
+                </button>
+                <button class="sidebar-btn locked" data-chapter="2">
+                    <span class="lock-icon">🔒</span>
+                    <span>Chapter 2</span>
+                </button>
+                <button class="sidebar-btn locked" data-chapter="3">
+                    <span class="lock-icon">🔒</span>
+                    <span>Chapter 3</span>
+                </button>
+                <button class="sidebar-btn exit-btn" id="exit-btn">
+                    <span>EXIT →</span>
+                </button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="chapter-content">
+                <!-- CHAPTER 1 CONTENT -->
+                <div class="content-chapter active-chapter" id="chapter-1-content">
+                    <!-- Header dengan Maskot -->
+                    <div class="ch1-new-header">
+                        <div class="ch1-mascot-header">
+                            <img src="sp kanan.png" alt="Superhero Mascot" class="ch1-mascot-icon">
+                            <div class="ch1-header-text-group">
+                                <div class="ch1-header-badge">
+                                    <span class="badge-text">Chapter 1</span>
+                                </div>
+                                <h2 class="ch1-main-title">KENALI DASARNYA YUK....</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Container untuk 3 Kotak Utama -->
+                    <div class="ch1-cards-container">
+                        <!-- Card 1: Pengertian RJP -->
+                        <div class="ch1-info-card">
+                            <div class="ch1-card-image">
+                                <img src="jancook.jpeg" alt="Pengertian RJP">
+                            </div>
+                            <h3 class="ch1-info-title" style="border-bottom: 2.5px solid #ffffff; padding-bottom: 8px;">
+                                Pengertian<br>Resusitasi Jantung-Paru
+                            </h3>
+                            <div class="ch1-info-content">
+                                <p>Resusitasi Jantung-Paru (RJP) merupakan bagian inti dari <span
+                                        class="highlight-text">Bantuan Hidup Dasar (BHD)</span>. RJP adalah <span
+                                        class="highlight-text">tindakan penyelamatan jiwa pada korban henti jantung
+                                        melalui kompresi dada dan ventilasi</span>. Tindakan ini dilakukan bila terdapat
+                                    <span class="highlight-text">korban tidak responsif, tidak bernapas atau menunjukkan
+                                        pola pernapasan</span> yang tidak normal, dan <span class="highlight-text">nadi
+                                        karotis tidak teraba dalam 10 detik</span>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Tujuan RJP -->
+                        <div class="ch1-info-card">
+                            <h3 class="ch1-info-title"
+                                style="border-bottom: 2.5px solid #f7f5f5; padding-bottom: 8px; margin-bottom: 10px;">
+                                Tujuan<br>Resusitasi Jantung-Paru</h3>
+                            <div class="ch1-info-content">
+                                <ul>
+                                    <li>Tujuan RJP adalah <span class="highlight-text">mempertahankan sirkulasi darah
+                                            dan oksigenasi hingga tercapai ROSC</span> (sirkulasi spontan).</li>
+                                    <li>Menjaga <span class="highlight-text">fungsi otak dan jantung</span>.</li>
+                                    <li>Memulihkan <span class="highlight-text">ritme efektif</span> dengan AED.</li>
+                                    <li><span class="highlight-text">Memperpanjang waktu</span> hingga bantuan lanjutan
+                                        tiba.</li>
+                                    <li>meningkatkan peluang korban untuk selamat dan pulih <span
+                                            class="highlight-text">tanpa kerusakan fungsi otak</span>.</li>
+                                </ul>
+                            </div>
+                            <div class="ch1-card-image">
+                                <img src="Tujuan.png" alt="Tujuan RJP">
+                            </div>
+                        </div>
+                        <!-- Card 3: Return of Spontaneous Circulation (RSOC) -->
+                        <div class="ch1-info-card">
+                            <div class="ch1-card-image">
+                                <img src="Batuk.png" alt="RSOC">
+                            </div>
+                            <h3 class="ch1-info-title"
+                                style="border-bottom: 2.5px solid white; padding-bottom: 8px; margin-bottom: 10px;">
+                                Return of Spontaneous<br>Circulation (RSOC)</h3>
+                            <div class="ch1-info-content">
+                                <p>ROSC atau <span class="highlight-text">sirkulasi spontan kembali</span>, mengacu pada
+                                    <span class="highlight-text">kembalinya detak jantung normal setelah periode henti
+                                        jantung</span>. Hal ini menandakan bahwa jantung telah kembali beraktivitas
+                                    secara efektif, sering disertai dengan tanda-tanda seperti:
+                                </p>
+                                <ul>
+                                    <li>Terlihat <span class="highlight-text">adanya tanda-tanda pernapasan</span>.</li>
+                                    <li>Korban <span class="highlight-text">batuk</span>.</li>
+                                    <li>Denyut <span class="highlight-text">nadi teraba</span> dan dapat dirasakan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prinsip RJP - Tabel Besar dengan garis putih -->
+                    <div class="cab-table">
+                        <!-- Baris Header Judul Utama -->
+                        <div class="cab-main-header">
+                            <h2>PRINSIP-PRINSIP MELAKUKAN RESUSITASI JANTUNG-PARU (C-A-B)</h2>
+                        </div>
+                        <!-- Baris Judul Kolom -->
+                        <div class="cab-col-headers">
+                            <div class="cab-col-header">
+                                <h3>Compressions<br>(Kompresi Dada)</h3>
+                            </div>
+                            <div class="cab-col-header cab-col-header-center">
+                                <h3>Airway (Jalan Napas)</h3>
+                            </div>
+                            <div class="cab-col-header">
+                                <h3>Breathing<br>(Bantuan Napas)</h3>
+                            </div>
+                        </div>
+                        <!-- Baris Isi Konten -->
+                        <div class="cab-col-bodies">
+                            <!-- Compressions Body -->
+                            <div class="cab-col-body">
+                                <div class="principle-text-box">
+                                    <ul>
+                                        <li>Posisi tangan di tengah dada pada setengah <span
+                                                class="highlight-text">bagian bawah sternum (tulang dada)</span>.</li>
+                                        <li>Gunakan berat badan penolong dengan <span class="highlight-text">posisi
+                                                tegak lurus</span> dada korban.</li>
+                                        <li>Kedalaman <span class="highlight-text">5-6 cm (2 inchi)</span>.</li>
+                                        <li>Laju <span class="highlight-text">100-120 kompresi</span> per menit.</li>
+                                        <li>Biarkan <span class="highlight-text">dada recoil penuh setelah setiap
+                                                kompresi</span>.</li>
+                                        <li><span class="highlight-text">Minim interupsi</span>, jeda kurang dari 10
+                                            detik kecuali untuk defibrilasi.</li>
+                                        <li><span class="highlight-text">Ganti kompresor setiap 2 menit</span> atau
+                                            lebih cepat bila lelah.</li>
+                                    </ul>
+                                </div>
+                                <div class="principle-image-box">
+                                    <img src="pegangdada.jpg" alt="Kompresi Dada">
+                                </div>
+                            </div>
+                            <!-- Airway Body -->
+                            <div class="cab-col-body cab-col-body-center">
+                                <div class="principle-text-box">
+                                    <p><strong>Buka jalan napas</strong> setelah 30 kompresi dengan teknik:</p>
+                                    <p><strong>1.Head Tilt-Chin Lift</strong> jika tidak dicurigai cedera tulang
+                                        belakang.</p>
+                                    <div
+                                        style="display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px;">
+                                        <img src="pegangmulut.jpg" alt="Head Tilt"
+                                            style="width: 45%; border-radius: 8px; object-fit: cover;">
+                                        <ul class="sub-list" style="flex: 1;">
+                                            <li>Letakkan tangan di dahi korban dan miringkan kepala ke belakang.</li>
+                                            <li>Angkat rahang korban dengan meletakkan jari telunjuk dan jari tengah di
+                                                rahang bawah, lalu angkat ke atas.</li>
+                                        </ul>
+                                    </div>
+                                    <p><strong>2.Jaw Thrust</strong> jika dicurigai cedera tulang belakang leher</p>
+                                    <div style="display: flex; gap: 10px; align-items: flex-start;">
+                                        <img src="pegangpipi.png" alt="Jaw Thrust"
+                                            style="width: 45%; border-radius: 8px; object-fit: cover;">
+                                        <ul class="sub-list" style="flex: 1;">
+                                            <li>Letakkan kedua tangan di sisi kepala pasien.</li>
+                                            <li>Letakkan ibu jari di dekat sudut mulut dan jari lainnya berada di bawah
+                                                rahang.</li>
+                                            <li>Angkat rahang bawah ke atas dan dorong rahang secara perlahan
+                                                menggunakan ibu jari, sehingga gigi bawah sejajar dengan gigi atas.</li>
+                                            <li>Pada saat mendorong rahang usahakan jangan sampai menggerakkan kepala
+                                                dan leher.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Breathing Body -->
+                            <div class="cab-col-body">
+                                <div class="principle-text-box">
+                                    <ul>
+                                        <li><span class="highlight-text">Rasio 30 banding 2</span>, dua napas setelah 30
+                                            kompresi.</li>
+                                        <li>Durasi <span class="highlight-text">tiap napas 1 detik.</span></li>
+                                        <li><span class="highlight-text">Pastikan dada terangkat</span> sebagai
+                                            indikator volume cukup.</li>
+                                        <li>Menggunakan <span class="highlight-text">bag-valve-mask</span>.</li>
+                                    </ul>
+                                </div>
+                                <div class="principle-image-box">
+                                    <img src="peganghidung.jpg" alt="Bantuan Napas">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chapter-navigation">
+                        <button class="btn-next-chapter" id="chapter-1-next">
+                            Selesai & Lanjut ke Chapter 2 ››
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CHAPTER 2 CONTENT -->
+                <div class="content-chapter" id="chapter-2-content">
+                    <!-- ========================================
+     CHAPTER 2: ALGORITMA
+     Copy seluruh konten di bawah ini dan paste ke dalam:
+     <div class="content-chapter" id="chapter-2-content">
+     di file index.html
+     ======================================== -->
+
+                    <!-- Header dengan Maskot untuk Chapter 2 -->
+                    <div class="ch2-new-header">
+                        <div class="ch2-mascot-header">
+                            <img src="sp kanan.png" alt="Superhero Mascot" class="ch2-mascot-icon">
+                            <div class="ch2-header-text-group">
+                                <div class="ch2-header-badge">
+                                    <span class="badge-text">Chapter 2</span>
+                                </div>
+                                <h2 class="ch2-main-title">SEKARANG PAHAMI ALGORITMANYA....</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intro Box Biru -->
+                    <div class="ch2-intro-box">
+                        <div class="ch2-intro-badge">
+                            <span>Sebuah kasus</span>
+                        </div>
+                        <p>"Seorang laki-laki dewasa baru saja berhasil diangkat setelah tenggelam. Tubuhnya terbaring
+                            di tepi pantai, basah, dan tidak memberikan respon saat dipanggil. Dadanya tidak tampak
+                            bergerak, napasnya tidak terdengar. Orang-orang di sekitarnya mulai panik dan menunggu
+                            seseorang mengambil keputusan. Lalu... apa langkah yang harus dilakukan terlebih dahulu?</p>
+                    </div>
+
+                    <!-- Section 1: 3A -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 1: Aman Diri, Aman Korban, Aman Lingkungan (3A)</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/WG1SMXwlGv0" title="Video 3A"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <div class="algorithm-content">
+                                        <div class="algorithm-item">
+                                            <h4>• Aman Diri</h4>
+                                            <p>Pastikan tidak ada hal-hal berbahaya di sekitar korban yang dapat
+                                                mencelakai anda sebagai penolong, seperti: listrik, lalu lintas,
+                                                kebakaran, bahan kimia, atau orang sekitar yang berbahaya. Penolong
+                                                dapat menggunakan APD sebelum menyentuh korban.</p>
+                                        </div>
+
+                                        <div class="algorithm-item">
+                                            <h4>• Aman Korban</h4>
+                                            <p>Bawa korban ke tempat aman dan posisikan korban ditempat yang datar dan
+                                                keras.</p>
+                                        </div>
+
+                                        <div class="algorithm-item">
+                                            <h4>• Aman Lingkungan</h4>
+                                            <p>Pastikan tempat Anda memberikan pertolongan kondisinya kering, jauh dari
+                                                kerumunan, dan jauh dari bahaya lainnya seperti struktur tidak stabil
+                                                (reruntuhan gedung), lalu lintas, kebakaran, bahan kimia, cuaca ekstrem,
+                                                hewan, atau bahaya listrik yang dapat mencelakai penolong dan korban.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Cek Respon -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 2: Cek Respon</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/OBtn2vuzzzQ" title="Video Cek Respon"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <p class="algorithm-description">
+                                        Periksa respon korban dengan mengatakan "Apakah anda baik-baik saja?" sambil
+                                        menggoyangkan bahunya secara perlahan.
+                                    </p>
+
+                                    <div
+                                        style="background-color: rgba(255,255,255,0.9); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">Jika ada
+                                            respon =>> Recovery Position</p>
+                                    </div>
+
+                                    <div
+                                        style="background-color: rgba(255,255,255,0.9); padding: 1rem; border-radius: 10px; margin-top: 0.5rem;">
+                                        <p style="color: var(--text-primary); font-weight: 600; margin: 0;">Jika tidak
+                                            ada, lanjut langkah berikutnya</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Panggil Bantuan -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 3: Panggil Bantuan Darurat</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/XlLZtKOzezM" title="Panggil Bantuan"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <div class="algorithm-content">
+                                        <ol class="simple-list">
+                                            <li>Segera hubungi layanan gawat darurat (misalnya 112/119 di Indonesia).
+                                            </li>
+                                            <li>Jika ada orang lain, minta dia untuk menelepon</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Cek Nadi Napas dan Rescue Breathing -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 4: Lakukan Cek Nadi dan Napas</h3>
+
+                            <!-- Bagian 1: Cek Nadi dan Napas -->
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/xoi88wq1KAA"
+                                            title="Cek Nadi dan Napas" frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <p class="algorithm-description">
+                                        Periksa napas dan nadi karotis maksimal 10 detik secara bersamaan dan buka jalan
+                                        napas dengan teknik head-tilt chin-lift (memposisikan telapak tangan pada dahi
+                                        sambal mendorong dahi ke belakang, pada waktu bersamaan ujung jari tangan lain
+                                        mengangkat dagu) dan apabila ada cedera tulang belakang leher menggunakan teknik
+                                        jaw-thrust (rahang didorong ke depan secara perlahan tanpa menggerakkan kepala
+                                        atau leher).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Bagian 2: Rescue Breathing -->
+                            <h3 class="algorithm-box-title"
+                                style="margin-top: 2rem; border-top: 2px solid rgba(255,255,255,0.3); padding-top: 1.5rem;">
+                                Rescue Breathing: Jika Ada Nadi Tetapi Tidak Ada Napas</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/qOTEZRXbPJg" title="Rescue Breathing"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+                                <div class="algorithm-text-side">
+                                    <div class="algorithm-content">
+                                        <ul class="simple-list">
+                                            <li>Buka jalan napas dengan teknik head tilt–chin lift agar udara bisa masuk
+                                                ke paru-paru.</li>
+                                            <li>Gunakan alat bantu napas bila tersedia.</li>
+                                            <li>Berikan 1 napas perlahan selama ±1 detik hingga dada korban terlihat
+                                                mengembang.</li>
+                                            <li>Lanjutkan napas bantuan setiap 5–6 detik (sekitar 10–12 napas per
+                                                menit).</li>
+                                            <li>Periksa denyut nadi dan napas setiap 2 menit, dan hentikan bila korban
+                                                mulai bernapas normal atau bantuan medis tiba.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: RJP dan AED -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 5: Lakukan Kompresi Dada dan Ventilasi</h3>
+
+                            <!-- Video di atas (centered, smaller size) -->
+                            <div style="width: 60%; margin: 0 auto 1.5rem auto;">
+                                <div class="video-wrapper">
+                                    <iframe src="https://www.youtube.com/embed/gNHkskVDJY0" title="RJP Ventilasi"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            </div>
+
+                            <!-- Two Column Layout: KOMPRESI DADA dan VENTILASI -->
+                            <div
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; align-items: start;">
+                                <!-- Kolom Kiri: KOMPRESI DADA -->
+                                <div
+                                    style="background-color: rgba(255,255,255,0.95); padding: 1rem 1.5rem; border-radius: 10px; height: fit-content;">
+                                    <h4 style="color: var(--text-primary); margin-bottom: 0.8rem; font-weight: 700;">•
+                                        KOMPRESI DADA</h4>
+                                    <ol style="color: var(--text-primary); padding-left: 1.2rem; margin: 0;">
+                                        <li style="margin-bottom: 0.4rem;">Posisikan korban di permukaan datar dan
+                                            keras, penolong berlutut di samping dada korban</li>
+                                        <li style="margin-bottom: 0.4rem;">Letakkan kedua tangan di tengah dada (tulang
+                                            dada), satu diatas lainnya dengan jari saling mengunci</li>
+                                        <li style="margin-bottom: 0.4rem;">Lakukan 30 kompresi sedalam 5-6 cm (2 inchi)
+                                            dengan kecepatan 100-120 kali/menit</li>
+                                        <li style="margin-bottom: 0;">Biarkan dada korban kembali, pastikan dada
+                                            mengembang sepenuhnya setelah kompresi</li>
+                                    </ol>
+                                </div>
+
+                                <!-- Kolom Kanan: VENTILASI -->
+                                <div
+                                    style="background-color: rgba(255,255,255,0.95); padding: 1rem 1.5rem; border-radius: 10px; height: fit-content;">
+                                    <h4 style="color: var(--text-primary); margin-bottom: 0.8rem; font-weight: 700;">•
+                                        VENTILASI</h4>
+                                    <ol style="color: var(--text-primary); padding-left: 1.2rem; margin: 0;">
+                                        <li style="margin-bottom: 0.4rem;">Pastikan jalan napas terbuka menggunakan
+                                            head-tilt chin-lift (memposisikan telapak tangan pada dahi sambal mendorong
+                                            dahi ke belakang, pada waktu bersamaan ujung jari tangan lain mengangkat
+                                            dagu) sebelum memberikan napas dan apabila ada cedera tulang belakang leher
+                                            menggunakan teknik jaw-thrust (rahang didorong ke depan secara perlahan
+                                            tanpa menggerakkan kepala atau leher)</li>
+                                        <li style="margin-bottom: 0.4rem;">Berikan 2 napas bantuan setelah 30 kompresi
+                                            dengan alat bantu bag-valve-mask</li>
+                                        <li style="margin-bottom: 0.4rem;">Periksa ulang nadi dan napas setiap 2 menit/
+                                            5 siklus untuk menilai respon korban</li>
+                                        <li style="margin-bottom: 0;">Lakukan 5 siklus kompresi dada dan ventilasi,
+                                            dengan setiap siklus memiliki rasio 30 kompresi berbanding 2 ventilasi
+                                            (30:2) tanpa henti sampai bantuan lanjutan tiba, penolong kelelahan, dan
+                                            korban menunjukkan tanda-tanda responsif.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <!-- Bagian AED -->
+                            <h3 class="algorithm-box-title"
+                                style="margin-top: 2rem; border-top: 2px solid rgba(255,255,255,0.3); padding-top: 1.5rem;">
+                                Jika AED Datang/Tersedia</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/tkz9E_h-6yE" title="AED"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <div class="algorithm-content">
+                                        <ol class="simple-list">
+                                            <li>Nyalakan AED dan ikuti instruksi suara atau visual yang muncul</li>
+                                            <li>Lepaskan semua pakaian yang menutupi dada, jika perlu keringkan dada
+                                            </li>
+                                            <li>Letakkan 1 pad di sisi kanan atas dada</li>
+                                            <li>Letakkan pad lainnya di sisi kiri bawah ada, beberapa inci di bawah
+                                                ketiak kiri</li>
+                                            <li>Pastikan tidak ada yang menyentuh korban saat AED menganalisis irama
+                                                dengan mengatakan "CLEAR" dengan suara keras dan memerintah</li>
+                                            <li>Jika AED tidak merekomendasikan kejut maka segera lanjutkan RJP dan
+                                                ventilasi bantuan</li>
+                                            <li>Jika AED merekomendasikan kejut, pastikan semua menjauh, tekan tombol
+                                                "shock", lalu lanjutkan RJP dan ventilasi sesuai dengan instruksi</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 9: Langkah Terakhir -->
+                    <div class="algorithm-section">
+                        <div class="algorithm-box">
+                            <h3 class="algorithm-box-title">Langkah 6: Lakukan Recovery Position</h3>
+
+                            <div class="algorithm-layout">
+                                <div class="algorithm-video-side">
+                                    <div class="video-wrapper">
+                                        <iframe src="https://www.youtube.com/embed/B4y1EN_OCys"
+                                            title="Recovery Position" frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </div>
+
+                                <div class="algorithm-text-side">
+                                    <div class="algorithm-content">
+                                        <h4>• Miringkan korban ke arah penolong</h4>
+                                        <h4>• Tekuk lengan dan kaki korban yang terdekat dengan penolong</h4>
+                                        <h4>• Tetap pantau korban dalam posisi ini sampai korban mendapat bantuan medis
+                                            lebih lanjut</h4>
+                                    </div>
+
+                                    <div
+                                        style="background-color: rgba(255,255,255,0.9); padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem;">
+                                        <p
+                                            style="color: var(--text-primary); font-weight: 700; margin-bottom: 1rem; font-size: 1.1rem;">
+                                            Lakukan tindakan RJP tidak atau dengan AED hingga:</p>
+                                        <ul style="color: var(--text-primary); padding-left: 1.5rem; margin: 0;">
+                                            <li style="margin-bottom: 0.5rem;">Ada tanda-tanda sirkulasi spontan kembali
+                                                atau Return of Spontaneous Circulation (ROSC).</li>
+                                            <li style="margin-bottom: 0.5rem;">Tenaga medis yang ahli datang dan
+                                                mengambil alih.</li>
+                                            <li>Penolong kelelahan dan tidak mampu melanjutkan.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chapter-navigation">
+                        <button class="btn-next-chapter" id="chapter-2-next">
+                            Selesai & Lanjut ke Chapter 3 ››
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CHAPTER 3 CONTENT -->
+                <!-- CHAPTER 3 CONTENT - KUIS -->
+                <!-- Copy bagian ini dan paste ke dalam index.html Anda -->
+                <!-- Ganti bagian <div class="content-chapter" id="chapter-3-content"> yang lama -->
+
+                <div class="content-chapter" id="chapter-3-content">
+                    <!-- Header dengan Maskot untuk Chapter 3 -->
+                    <div class="ch3-new-header">
+                        <div class="ch3-mascot-header">
+                            <img src="sp kanan.png" alt="Superhero Mascot" class="ch3-mascot-icon">
+                            <div class="ch3-header-text-group">
+                                <div class="ch3-header-badge">
+                                    <span class="badge-text">Chapter 3</span>
+                                </div>
+                                <h2 class="ch3-main-title">UJI PEMAHAMANMU YUK....</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Start Screen -->
+                    <div class="quiz-start" id="quiz-start">
+                        <div class="quiz-intro-ch3">
+                            <div class="quiz-title-box">
+                                <h2>KUIS RESUSITASI JANTUNG-PARU</h2>
+                            </div>
+                            <div class="quiz-info-ch3">
+                                <p>Total: 10 Soal</p>
+                                <p>Waktu: 10 Menit</p>
+                                <p>Passing Grade: 80%</p>
+                            </div>
+                            <button class="btn-start-quiz-ch3" id="start-quiz-btn">START</button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Question Screen -->
+                    <div class="quiz-container" id="quiz-container" style="display: none;">
+                        <!-- Progress Bar -->
+                        <div class="quiz-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p class="progress-text">Soal <span id="current-question">1</span> dari <span
+                                    id="total-questions">10</span></p>
+                        </div>
+
+
+                        <!-- Question Card -->
+                        <div class="question-card">
+                            <h3 class="question-text" id="question-text"></h3>
+                            <div class="options-container" id="options-container"></div>
+                            <!-- Correct Answer Display (shown when wrong) -->
+                            <div class="correct-answer-display" id="correct-answer-display" style="display: none;">
+                                <p class="correct-answer-text">Jawaban yang benar: <span
+                                        id="correct-answer-text"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- Next Button (without mascot) -->
+                        <div class="quiz-navigation" id="quiz-navigation" style="display: none;">
+                            <button class="btn-next-question" id="next-question-btn">NEXT ››</button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Screen -->
+                    <div class="quiz-result" id="quiz-result" style="display: none;">
+                        <div class="result-card">
+                            <h2>HASIL KUIS</h2>
+                            <div class="score-display">
+                                <div class="score-circle">
+                                    <span class="score-number" id="final-score">0</span>
+                                    <span class="score-total">/100</span>
+                                </div>
+                            </div>
+                            <div class="result-details">
+                                <p>✅ Benar: <span id="correct-count">0</span></p>
+                                <p>❌ Salah: <span id="wrong-count">0</span></p>
+                                <p id="result-status"></p>
+                            </div>
+                            <div class="result-buttons">
+                                <button class="btn-retry-quiz" id="retry-quiz-btn">🔄 ULANGI KUIS</button>
+                                <button class="btn-finish-quiz" id="finish-quiz-btn">✓ SELESAI</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- Dialog Percakapan Chapter 1 Selesai -->
+    <div class="chapter-dialog-overlay" id="chapter-1-dialog">
+        <div class="chapter-dialog-content">
+            <div class="dialog-mascot-container">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="dialog-mascot">
+            </div>
+            <div class="dialog-speech-bubble">
+                <div class="dialog-speech-border"></div>
+                <p id="dialog-text"></p>
+            </div>
+            <button class="btn-dialog-next" id="dialog-next-btn" style="display: none;">NEXT ››</button>
+        </div>
+    </div>
+
+    <!-- Dialog Percakapan Chapter 2 Selesai -->
+    <div class="chapter-dialog-overlay" id="chapter-2-dialog">
+        <div class="chapter-dialog-content">
+            <div class="dialog-mascot-container">
+                <img src="sp kanan.png" alt="Superhero Mascot" class="dialog-mascot">
+            </div>
+            <div class="dialog-speech-bubble">
+                <div class="dialog-speech-border"></div>
+                <p id="dialog-text-2"></p>
+            </div>
+            <button class="btn-dialog-next" id="dialog-next-btn-2" style="display: none;">NEXT ››</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
